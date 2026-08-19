@@ -127,6 +127,10 @@ Sempre que eu recalcular os indicadores, eu executo `python -m src.preparar_publ
 
 No Streamlit Community Cloud, eu escolho o repositório, a branch principal e informo `app/app.py` como arquivo principal quando `tech_challenge_pnad_covid` for a raiz do repositório. Se eu mantiver essa pasta dentro de outro repositório, eu informo `tech_challenge_pnad_covid/app/app.py`. A própria plataforma instala as dependências listadas em `requirements.txt`; por isso, eu confirmo que a pasta `data/public/` foi enviada ao GitHub junto com o código.
 
+### Compatibilidade do PyArrow
+
+Eu fixei `streamlit==1.60.0` e `pyarrow==23.0.1` para que a instalação use pacotes binários prontos, sem tentar compilar o PyArrow no ambiente da nuvem. Se eu tiver criado o app com uma versão de Python diferente, eu seleciono Python 3.12 em **Advanced settings** ao fazer uma nova implantação. Depois de atualizar o `requirements.txt`, eu faço o push do arquivo e aguardo o redeploy automático.
+
 Antes de criar ou atualizar a implantação, eu publico o código e os indicadores agregados com os comandos abaixo. Eu ajusto `main` caso a minha branch principal tenha outro nome.
 
 ```powershell
